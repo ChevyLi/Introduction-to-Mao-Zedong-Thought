@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛概刷题 · 选择题练习</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">毛</div>
+      <div>
+        <h1>毛概选择题刷题</h1>
+        <p class="sub">131 单选 · 93 多选 · 共 224 题</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="switch" title="开启后点击弱项分析里的知识点标签可跳到该知识点第一题">
+        <input type="checkbox" id="jumpMode">
+        <span class="slider"></span>
+        <span class="switch-text">跳转模式</span>
+      </label>
+      <button class="btn btn-ghost" id="btnExportWrong">导出错题 PDF</button>
+      <button class="btn btn-ghost" id="btnPrintAnalysis">打印弱项分析</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-mode="sequence">顺序刷题</button>
+    <button class="tab" data-mode="single">只练单选</button>
+    <button class="tab" data-mode="multi">只练多选</button>
+    <button class="tab" data-mode="exam">模拟考试</button>
+    <button class="tab" data-mode="wrong">错题本 <span class="badge" id="wrongBadge">0</span></button>
+    <button class="tab" data-mode="analysis">弱项分析</button>
+  </nav>
+
+  <main class="main">
+    <section class="toolbar" id="toolbar">
+      <label class="check-filter"><input type="checkbox" id="favOnly"> 只看收藏</label>
+      <span class="spacer"></span>
+      <span class="mode-info" id="modeInfo"></span>
+      <button class="btn btn-small" id="btnResetProgress">重置本题型记录</button>
+    </section>
+
+    <div id="examBar" class="exam-bar hidden">
+      <div class="exam-timer">剩余时间 <strong id="examTimer">60:00</strong></div>
+      <div class="exam-meta" id="examMeta"></div>
+      <button class="btn btn-primary" id="btnSubmitExam">交卷</button>
+    </div>
+
+    <div id="examResult" class="exam-result hidden"></div>
+    <div id="questionList" class="question-list"></div>
+
+    <div id="pager" class="pager">
+      <button class="btn btn-small" id="btnPrev">上一页</button>
+      <span id="pageInfo" class="page-info"></span>
+      <button class="btn btn-small" id="btnNext">下一页</button>
+      <span class="spacer"></span>
+      <label class="jump-box">跳至第
+        <input type="number" id="pageInput" min="1" value="1">
+        页
+        <button class="btn btn-small" id="btnJump">跳转</button>
+      </label>
+      <button class="btn btn-small btn-warn hidden" id="btnReviewWrong">重刷错题</button>
+    </div>
+
+    <section id="analysisView" class="analysis hidden"></section>
+  </main>
+</div>
+
+<!-- 启动多设备提示 -->
+<div class="modal-mask" id="startupModal">
+  <div class="modal">
+    <div class="modal-icon">📚</div>
+    <h2>温馨提示</h2>
+    <p>本应用不支持多设备协同，每台设备的数据各自独立保存。希望大家考个好成绩呀！</p>
+    <button class="btn btn-primary" id="btnStartupOk">知道了，开始刷题</button>
+  </div>
+</div>
+
+<!-- 错题重刷弹窗 -->
+<div class="modal-mask hidden" id="wrongModal">
+  <div class="modal">
+    <h2>重刷错题前请选择</h2>
+    <p>是否清除本错题本中已经做对的题目？</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btnClearCorrect">清除已做对的错题</button>
+      <button class="btn btn-ghost" id="btnKeepWrong">保留全部错题</button>
+      <button class="btn btn-text" id="btnCancelWrong">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 打印容器 -->
+<div id="printArea" class="print-area"></div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
