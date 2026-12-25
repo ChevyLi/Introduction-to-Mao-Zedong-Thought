@@ -2,6 +2,8 @@
 
 纯前端刷题网站，使用 `localStorage` 本地存储，无需后端。
 
+在线访问：https://chevyli.github.io/Ethics-and-the-Rule-of-Law/
+
 ## 题库
 从 `毛概纯选择题版本(1).docx` 逐题导入并对照原文自查：
 - 单项选择题 131 道，多项选择题 93 道，共 224 道
